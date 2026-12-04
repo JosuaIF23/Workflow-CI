@@ -8,14 +8,14 @@ on:
 
 jobs:
   train:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python 3.12.7
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12.7"
 
@@ -30,4 +30,4 @@ jobs:
           pip install mlflow==2.19.0 scikit-learn==1.5.2 pandas==2.2.3 numpy==1.26.4
 
       - name: Run mlflow project
-        run: mlflow run MLProject --env-manager=local
+        run: mlflow run MLProject --env-manager=locals
